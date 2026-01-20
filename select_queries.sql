@@ -46,7 +46,7 @@ GROUP BY g.name;
 SELECT COUNT(t.id) AS track_count
 FROM track t
 JOIN album a ON t.album_id = a.id
-WHERE a.release_year IN (2019, 2020);
+WHERE a.release_year BETWEEN (2019, 2020);
 
 -- 3. Средняя продолжительность треков по каждому альбому
 SELECT a.title, AVG(t.duration) AS avg_duration
