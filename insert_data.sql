@@ -24,15 +24,17 @@ INSERT INTO artist_genre (artist_id, genre_id) VALUES
 INSERT INTO album (title, release_year) VALUES
 ('Икра', 2019),
 ('Veni Vidi Vici', 2020),
-('Сделано в СССР', 2018);
+('Сделано в СССР', 2018),
+('Тестовые треки', 2025);  -- ← ДОБАВЛЕНО: 4-й альбом
 
 -- Связь исполнителей и альбомов
 INSERT INTO artist_album (artist_id, album_id) VALUES
 (1, 1), -- Мумий Тролль → Икра
 (2, 2), -- Zemfira → Veni Vidi Vici
-(4, 3); -- Агата Кристи → Сделано в СССР
+(4, 3), -- Агата Кристи → Сделано в СССР
+(1, 4); -- Мумий Тролль → Тестовые треки (← ДОБАВЛЕНО)
 
--- Треки
+-- Треки (реальные)
 INSERT INTO track (title, duration, album_id) VALUES
 ('Утекай', 245, 1),          -- 4:05
 ('Мой мармеладный', 210, 1), -- 3:30
@@ -43,22 +45,22 @@ INSERT INTO track (title, duration, album_id) VALUES
 
 -- Треки для проверки "целого слова" (должны попасть)
 INSERT INTO track (title, duration, album_id) VALUES
-('my', 180, 1),
-('my own', 200, 1),
-('own my', 190, 1),
-('oh my god', 210, 1),
-('Мой', 170, 1),
-('Это мой день', 220, 1);
+('my', 180, 4),
+('my own', 200, 4),
+('own my', 190, 4),
+('oh my god', 210, 4),
+('Мой', 170, 4),
+('Это мой день', 220, 4);
 
 -- Треки, которые НЕ должны попасть
 INSERT INTO track (title, duration, album_id) VALUES
-('myself', 185, 1),
-('by myself', 195, 1),
-('bemy self', 175, 1),
-('myself by', 205, 1),
-('by myself by', 215, 1),
-('beemy', 165, 1),
-('premyne', 175, 1);
+('myself', 185, 4),
+('by myself', 195, 4),
+('bemy self', 175, 4),
+('myself by', 205, 4),
+('by myself by', 215, 4),
+('beemy', 165, 4),
+('premyne', 175, 4);
 
 -- Сборники
 INSERT INTO compilation (title, release_year) VALUES
