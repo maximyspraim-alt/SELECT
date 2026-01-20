@@ -41,6 +41,25 @@ INSERT INTO track (title, duration, album_id) VALUES
 ('Опять метель', 275, 3),    -- 4:35
 ('Танец злобного гения', 200, 3); -- 3:20
 
+-- Треки для проверки "целого слова" (должны попасть)
+INSERT INTO track (title, duration, album_id) VALUES
+('my', 180, 1),
+('my own', 200, 1),
+('own my', 190, 1),
+('oh my god', 210, 1),
+('Мой', 170, 1),
+('Это мой день', 220, 1);
+
+-- Треки, которые НЕ должны попасть
+INSERT INTO track (title, duration, album_id) VALUES
+('myself', 185, 1),
+('by myself', 195, 1),
+('bemy self', 175, 1),
+('myself by', 205, 1),
+('by myself by', 215, 1),
+('beemy', 165, 1),
+('premyne', 175, 1);
+
 -- Сборники
 INSERT INTO compilation (title, release_year) VALUES
 ('Хиты 2018', 2018),

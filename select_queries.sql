@@ -19,9 +19,19 @@ WHERE release_year BETWEEN 2018 AND 2020;
 SELECT name FROM artist
 WHERE name NOT LIKE '% %';
 
--- 5. Название треков, которые содержат слово «мой» или «my» (регистронезависимо)
+-- 5. Название треков, которые содержат слово «мой» или «my» как отдельное слово
 SELECT title FROM track
-WHERE LOWER(title) LIKE '%мой%' OR LOWER(title) LIKE '%my%';
+WHERE 
+  -- Для 'my'
+  title ILIKE 'my' OR
+  title ILIKE 'my %' OR
+  title ILIKE '% my' OR
+  title ILIKE '% my %' OR
+  -- Для 'мой'
+  title ILIKE 'мой' OR
+  title ILIKE 'мой %' OR
+  title ILIKE '% мой' OR
+  title ILIKE '% мой %';
 
 
 -- ЗАДАНИЕ 3
@@ -68,23 +78,21 @@ WHERE ar.name = 'Мумий Тролль';
 -- ЗАДАНИЕ 4 (необязательное)
 
 -- 1. Названия альбомов, в которых присутствуют исполнители более чем одного жанра
--- (в текущих данных такого нет, поэтому добавим временно связь: Zemfira → Поп)
--- Но чтобы не менять данные, покажем запрос, который будет работать при наличии таких данных:
 SELECT DISTINCT a.title
 FROM album a
 JOIN artist_album aa ON a.id = aa.album_id
 JOIN artist ar ON aa.artist_id = ar.id
 JOIN artist_genre ag ON ar.id = ag.artist_id
-GROUP BY a.id, a.title
+GROUP BY a.id, a.title, ar.id  -- ← добавили ar.id!
 HAVING COUNT(DISTINCT ag.genre_id) > 1;
 
--- 2. Наименования треков, которые не входят в сборники
+-- 2. Треки, не входящие в сборники
 SELECT t.title
 FROM track t
 LEFT JOIN compilation_track ct ON t.id = ct.track_id
 WHERE ct.track_id IS NULL;
 
--- 3. Исполнитель(и), написавшие самый короткий по продолжительности трек
+-- 3. Исполнитель(и) самого короткого трека
 SELECT ar.name
 FROM artist ar
 JOIN artist_album aa ON ar.id = aa.artist_id
@@ -92,7 +100,7 @@ JOIN album al ON aa.album_id = al.id
 JOIN track t ON al.id = t.album_id
 WHERE t.duration = (SELECT MIN(duration) FROM track);
 
--- 4. Названия альбомов, содержащих наименьшее количество треков
+-- 4. Альбомы с наименьшим количеством треков
 WITH album_track_counts AS (
     SELECT a.id, a.title, COUNT(t.id) AS track_count
     FROM album a
